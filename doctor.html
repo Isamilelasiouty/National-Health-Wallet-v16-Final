@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة الطبيب والتحقق المزدوج — المحفظة الصحية القومية</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lateef:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="lateef-regular">
+
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-start">
+        <button class="menu-toggle-btn" onclick="toggleSideDrawer()" aria-label="فتح القائمة الجانبية">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="index.html" class="brand-logo"><img src="assets/logo.svg" alt="المحفظة الصحية القومية"></a>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" onclick="openModal('doctor-register-modal')">+ تسجيل طبيب</button>
+        <a href="index.html" class="btn btn-navy btn-sm">خروج</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="subnav-shell" class="subnav-shell">
+    <div class="subnav-bar-wrap">
+      <button class="subnav-arrow-btn" onclick="toggleSubNavCollapse()" aria-label="طي أو فتح الأقسام"><span>الأقسام</span><span id="subnav-arrow-icon">▴</span></button>
+      <nav id="portal-subnav" class="sub-navbar doctor-theme">
+    <div class="subnav-inner">
+      <button class="tab-btn active" data-tab="tab-consult">1. شاشة الكشف والروشتة (Dual-OTP)</button>
+      <button class="tab-btn" data-tab="tab-location">2. المحافظة وجهة العمل</button>
+      <button class="tab-btn" data-tab="tab-archive">3. أرشيف الروشتات الصادرة</button>
+      <button class="tab-btn" data-tab="tab-credentials">4. كود الطبيب والاعتماد</button>
+    </div>
+  </nav>
+    </div>
+  </div>
+
+  <div class="control-bar">
+    <div class="control-bar-inner">
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+        <strong id="doc-name-specialty" style="color:var(--navy-slate);"></strong>
+        <span id="doc-fixed-otp-badge" class="badge badge-success nowrap"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+        <span id="doc-location-label" style="font-size:0.89rem;color:var(--text-secondary);"></span>
+        <button class="btn btn-soft btn-sm" onclick="document.querySelector('.tab-btn[data-tab=tab-location]').click()">تغيير الموقع</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 1. شاشة الكشف والروشتة بالتحقق المزدوج Dual-OTP -->
+    <section id="tab-consult" class="tab-panel active">
+      <div class="card" style="margin-bottom:1.25rem;">
+        <div class="card-title">
+          <span>بوابة المعاينة بالتحقق المزدوج <span class="bidi-ltr">(Doctor OTP + Patient OTP)</span></span>
+          <span class="badge">يوثّق في النظام هوية الطبيب والمريض معاً</span>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.9rem;">
+          أكواد تجريبية: كود الطبيب الثابت (<strong class="bidi-ltr">884120</strong> لـ د. كريم أو <strong class="bidi-ltr">552910</strong> لـ د. سارة) + كود المريض المتغير (<strong class="bidi-ltr">731645</strong> أو <strong class="bidi-ltr">482910</strong>).
+        </p>
+        <form id="session-gate-form" class="form-grid" style="align-items:end;">
+          <div class="form-group">
+            <label>1. كود OTP الثابت الخاص بالطبيب</label>
+            <input id="doctor-otp-input" class="form-control" style="direction:ltr;text-align:center;font-weight:700;letter-spacing:3px;" maxlength="6" placeholder="884120" required>
+          </div>
+          <div class="form-group">
+            <label>2. كود OTP المؤقت الخاص بالمريض</label>
+            <input id="otp-input" class="form-control" style="direction:ltr;text-align:center;font-weight:700;letter-spacing:3px;" maxlength="6" placeholder="731645" required>
+          </div>
+          <div class="form-group full" style="display:flex;flex-direction:row;gap:0.6rem;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-emerald">توثيق وفتح ملف المريض</button>
+            <button type="button" class="btn btn-soft" onclick="closeActiveSession()">إغلاق الجلسة</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="consultation-workspace" style="display:none;">
+        <div id="doc-critical-banner" class="critical-alert"></div>
+
+        <div class="grid-consultation">
+          <div class="card">
+            <div class="card-title"><span>التاريخ المرضي الموحد للمريض</span></div>
+            <div id="doc-patient-history"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>محرر الروشتة الإلكترونية الذكي</span>
+              <span class="badge">فحص فوري للتفاعلات الدوائية</span>
+            </div>
+            <form id="issue-rx-form">
+              <div class="form-group" style="margin-bottom:0.85rem;">
+                <label>التشخيص الطبي (ICD-10 أو نصي)</label>
+                <input id="rx-diagnosis" class="form-control" list="icd10-suggestions" required placeholder="مثال: E11 — السكري من النوع الثاني">
+                <datalist id="icd10-suggestions">
+                  <option value="J11 — الإنفلونزا الموسمية">
+                  <option value="I10 — ارتفاع ضغط الدم الأساسي">
+                  <option value="E11 — السكري من النوع الثاني">
+                  <option value="J06 — التهاب الجهاز التنفسي العلوي">
+                </datalist>
+              </div>
+
+              <div class="form-grid" style="margin-bottom:0.75rem;">
+                <div class="form-group full">
+                  <label>اسم الدواء والتركيز</label>
+                  <input id="rx-med-name" class="form-control" list="drug-suggestions" placeholder="جرّب: كتافلام، كونجستال، كورتيزون، أو أوجمنتين">
+                  <datalist id="drug-suggestions">
+                    <option value="بانادول إكسترا 500 مجم">
+                    <option value="كتافلام 50 مجم (NSAID)">
+                    <option value="كونجستال (دواء برد)">
+                    <option value="ديكساميثازون (كورتيزون)">
+                    <option value="أوجمنتين 1 جم (بنسلين)">
+                    <option value="سيبروفلوكساسين 500 مجم">
+                  </datalist>
+                </div>
+                <div id="allergy-conflict-warning" class="critical-alert form-group full" style="display:none;margin:0;"></div>
+                <div class="form-group">
+                  <label>الجرعة</label>
+                  <input id="rx-med-dosage" class="form-control" placeholder="قرص كل 12 ساعة">
+                </div>
+                <div class="form-group">
+                  <label>المدة</label>
+                  <input id="rx-med-duration" class="form-control" placeholder="7 أيام">
+                </div>
+                <div class="form-group">
+                  <label>أول موعد تنبيه</label>
+                  <input id="rx-med-time" type="time" class="form-control" value="09:00">
+                </div>
+                <div class="form-group" style="justify-content:flex-end;">
+                  <button type="button" id="add-rx-med-btn" class="btn btn-soft">+ إدراج الدواء للروشتة</button>
+                </div>
+              </div>
+
+              <div id="rx-draft-meds" style="margin-bottom:1rem;"></div>
+
+              <button type="submit" class="btn btn-emerald" style="width:100%;">
+                توقيع الروشتة رقمياً وترحيلها لمحفظة المريض لحظياً
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. المحافظة وجهة العمل -->
+    <section id="tab-location" class="tab-panel">
+      <div class="card" style="max-width:680px;">
+        <div class="card-title"><span>تحديد المحافظة وجهة العمل النشطة</span></div>
+        <form id="doctor-location-form" class="form-grid">
+          <div class="form-group">
+            <label>المحافظة (27 محافظة)</label>
+            <select id="doc-gov-select" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label>نوع المنشأة الطبية</label>
+            <select id="doc-facility-type" class="form-control">
+              <option>مستشفى حكومي</option>
+              <option>مستشفى خاص</option>
+              <option>عيادة خاصة</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>اسم المنشأة الطبية</label>
+            <input id="doc-facility-name" class="form-control" required>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-emerald">حفظ واعتماد موقع العمل</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. أرشيف الروشتات الصادرة -->
+    <section id="tab-archive" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>أرشيف الروشتات الإلكترونية الصادرة</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>رقم الروشتة</th><th>التاريخ</th><th>اسم المريض</th><th>المحافظة والمنشأة</th><th>التشخيص والأدوية</th><th>حالة الترحيل</th></tr>
+            </thead>
+            <tbody id="issued-rx-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. حالة الاعتماد وكود الطبيب -->
+    <section id="tab-credentials" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>كود التحقق الثابت للطبيب وحالة الاعتماد</span></div>
+        <div id="doc-credentials-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/drawer.js"></script>
+  <script src="js/drug_safety.js"></script>
+  <script src="js/doctor.js"></script>
+</body>
+</html>

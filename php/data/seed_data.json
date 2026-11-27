@@ -1,0 +1,357 @@
+{
+  "active_patient_id": "PAT-1002",
+  "patients": [
+    {
+      "id": "PAT-1001",
+      "full_name": "أحمد محمود عبد الرحمن حسن",
+      "national_id": "29805141200451",
+      "phone": "01012345678",
+      "relation": "مريض مستقل",
+      "blood_type": "O+",
+      "governorate": "دمياط",
+      "allergies": [
+        "البنسلين",
+        "السلفا"
+      ],
+      "chronic_diseases": [
+        "ضغط الدم المرتفع"
+      ],
+      "otp": {
+        "code": "482910",
+        "expires_at": "2026-11-27 23:00",
+        "active": true
+      },
+      "alert_settings": {
+        "lead_minutes": 15,
+        "sms_whatsapp": true,
+        "notify_companion": true,
+        "upcoming_visit": true,
+        "file_access_alert": true
+      },
+      "glucose_readings": [
+        {
+          "id": "GLU-101",
+          "datetime": "2026-11-27 08:30",
+          "value": 108,
+          "context": "صائم",
+          "status": "طبيعي",
+          "sms_sent": false
+        }
+      ],
+      "medications": [
+        {
+          "id": "MED-1",
+          "name": "كونكور 5 مجم (Concor 5mg)",
+          "dosage": "قرص واحد صباحاً",
+          "time": "08:00",
+          "duration": "مستمر",
+          "source": "روشتة طبيب",
+          "taken_today": false
+        },
+        {
+          "id": "MED-2",
+          "name": "فيتامين د3 1000 وحدة",
+          "dosage": "كبسولة بعد الغداء",
+          "time": "14:00",
+          "duration": "30 يوماً",
+          "source": "إضافة شخصية",
+          "taken_today": true
+        }
+      ],
+      "records": [
+        {
+          "id": "REC-101",
+          "date": "2026-11-18",
+          "type": "روشتة إلكترونية",
+          "title": "متابعة ضغط الدم (ICD-10: I10)",
+          "governorate": "دمياط",
+          "facility": "مستشفى دمياط العام",
+          "doctor": "د. كريم سامي النجار",
+          "details": "كونكور 5 مجم — قرص يومياً صباحاً مع متابعة الضغط أسبوعياً."
+        },
+        {
+          "id": "REC-102",
+          "date": "2026-11-10",
+          "type": "تحاليل معملية",
+          "title": "صورة دم كاملة ووظائف كلى (CBC & Creatinine)",
+          "governorate": "دمياط",
+          "facility": "معمل المختبر — فرع دمياط",
+          "doctor": "د. سارة عبد الله منصور",
+          "details": "الهيموجلوبين 14.2 جم/ديسيلتر — وظائف الكلى ضمن المعدل الطبيعي."
+        }
+      ],
+      "audit_logs": [
+        {
+          "datetime": "2026-11-18 11:20",
+          "doctor": "د. كريم سامي النجار",
+          "doctor_otp": "884120",
+          "governorate": "دمياط",
+          "facility": "مستشفى دمياط العام",
+          "auth_method": "Dual-OTP (طبيب + مريض)",
+          "action": "فتح السجل ومعاينة المريض وإصدار روشتة"
+        }
+      ]
+    },
+    {
+      "id": "PAT-1002",
+      "full_name": "فاطمة السيد محمد علي",
+      "national_id": "26402191200882",
+      "phone": "01098765432",
+      "relation": "أم (مرافق عائلي)",
+      "blood_type": "A+",
+      "governorate": "دمياط",
+      "allergies": [
+        "الأسبرين"
+      ],
+      "chronic_diseases": [
+        "السكري من النوع الثاني",
+        "خشونة المفاصل"
+      ],
+      "otp": {
+        "code": "731645",
+        "expires_at": "2026-11-27 23:00",
+        "active": true
+      },
+      "alert_settings": {
+        "lead_minutes": 30,
+        "sms_whatsapp": true,
+        "notify_companion": true,
+        "upcoming_visit": true,
+        "file_access_alert": true
+      },
+      "glucose_readings": [
+        {
+          "id": "GLU-201",
+          "datetime": "2026-11-27 09:00",
+          "value": 162,
+          "context": "بعد الأكل بساعتين",
+          "status": "طبيعي",
+          "sms_sent": false
+        }
+      ],
+      "medications": [
+        {
+          "id": "MED-3",
+          "name": "أنسولين لانتوس (Lantus Insulin)",
+          "dosage": "16 وحدة قبل النوم",
+          "time": "22:00",
+          "duration": "مستمر",
+          "source": "روشتة طبيب",
+          "taken_today": false
+        },
+        {
+          "id": "MED-4",
+          "name": "جلوكوفاج 1000 مجم (Glucophage)",
+          "dosage": "قرص بعد العشاء",
+          "time": "20:00",
+          "duration": "مستمر",
+          "source": "روشتة طبيب",
+          "taken_today": false
+        }
+      ],
+      "records": [
+        {
+          "id": "REC-201",
+          "date": "2026-11-12",
+          "type": "روشتة إلكترونية",
+          "title": "متابعة السكري وجرعة الأنسولين (ICD-10: E11)",
+          "governorate": "الدقهلية",
+          "facility": "مستشفى المنصورة الجامعي",
+          "doctor": "د. سارة عبد الله منصور",
+          "details": "أنسولين لانتوس 16 وحدة ليلاً + جلوكوفاج 1000 مجم بعد العشاء."
+        }
+      ],
+      "audit_logs": [
+        {
+          "datetime": "2026-11-12 13:10",
+          "doctor": "د. سارة عبد الله منصور",
+          "doctor_otp": "552910",
+          "governorate": "الدقهلية",
+          "facility": "مستشفى المنصورة الجامعي",
+          "auth_method": "Dual-OTP (طبيب + مريض)",
+          "action": "معاينة السجل وتجديد روشتة الأنسولين"
+        }
+      ]
+    }
+  ],
+  "sms_logs": [
+    {
+      "id": "SMS-1001",
+      "datetime": "2026-11-27 11:30",
+      "patient_id": "PAT-1002",
+      "phone": "01098765432",
+      "channel": "SMS (هواتف قديمة وذكية)",
+      "type": "تذكير جرعة أنسولين",
+      "message": "تذكير المحفظة الصحية: موعد جرعة أنسولين لانتوس (16 وحدة) الساعة 22:00.",
+      "delivery_status": "تم الإرسال"
+    }
+  ],
+  "examination_logs": [
+    {
+      "id": "EXM-501",
+      "datetime": "2026-11-18 11:20",
+      "doctor_name": "د. كريم سامي النجار",
+      "doctor_otp": "884120",
+      "patient_name": "أحمد محمود عبد الرحمن حسن",
+      "patient_otp": "482910",
+      "governorate": "دمياط",
+      "facility": "مستشفى دمياط العام",
+      "summary": "معاينة ملف المريض وإصدار روشتة ضغط الدم"
+    },
+    {
+      "id": "EXM-502",
+      "datetime": "2026-11-12 13:10",
+      "doctor_name": "د. سارة عبد الله منصور",
+      "doctor_otp": "552910",
+      "patient_name": "فاطمة السيد محمد علي",
+      "patient_otp": "731645",
+      "governorate": "الدقهلية",
+      "facility": "مستشفى المنصورة الجامعي",
+      "summary": "معاينة السجل الطبي وتجديد روشتة الأنسولين"
+    }
+  ],
+  "active_doctor": {
+    "id": "DOC-301",
+    "name": "د. كريم سامي النجار",
+    "specialty": "استشاري الباطنة والقلب",
+    "syndicate_id": "EG-MED-45821",
+    "doctor_otp": "884120",
+    "avatar": "assets/doc-1.jpg",
+    "status": "معتمد",
+    "governorate": "دمياط",
+    "facility_type": "مستشفى حكومي",
+    "facility_name": "مستشفى دمياط العام",
+    "documents": {
+      "national_id": "موثق",
+      "graduation_cert": "موثق",
+      "syndicate_card": "موثق"
+    },
+    "name_en": "Dr. Karim Sami El-Naggar",
+    "specialty_en": "Internal Medicine & Cardiology Consultant",
+    "governorate_en": "Damietta",
+    "facility_en": "Damietta General Hospital"
+  },
+  "doctors": [
+    {
+      "id": "DOC-301",
+      "name": "د. كريم سامي النجار",
+      "specialty": "استشاري الباطنة والقلب",
+      "syndicate_id": "EG-MED-45821",
+      "doctor_otp": "884120",
+      "avatar": "assets/doc-1.jpg",
+      "governorate": "دمياط",
+      "facility_type": "مستشفى حكومي",
+      "facility_name": "مستشفى دمياط العام",
+      "status": "معتمد",
+      "documents": {
+        "national_id": "28504111200319",
+        "graduation_cert": "طب المنصورة 2010",
+        "syndicate_card": "كارنيه #45821 ساري"
+      },
+      "name_en": "Dr. Karim Sami El-Naggar",
+      "specialty_en": "Internal Medicine & Cardiology Consultant",
+      "governorate_en": "Damietta",
+      "facility_en": "Damietta General Hospital"
+    },
+    {
+      "id": "DOC-302",
+      "name": "د. سارة عبد الله منصور",
+      "specialty": "أخصائي الغدد الصماء والسكري",
+      "syndicate_id": "EG-MED-51904",
+      "doctor_otp": "552910",
+      "avatar": "assets/doc-2.jpg",
+      "governorate": "الدقهلية",
+      "facility_type": "مستشفى حكومي",
+      "facility_name": "مستشفى المنصورة الجامعي",
+      "status": "معتمد",
+      "documents": {
+        "national_id": "29009221300412",
+        "graduation_cert": "طب القاهرة 2014",
+        "syndicate_card": "كارنيه #51904 ساري"
+      },
+      "name_en": "Dr. Sara Abdullah Mansour",
+      "specialty_en": "Endocrinology & Diabetes Specialist",
+      "governorate_en": "Dakahlia",
+      "facility_en": "Mansoura University Hospital"
+    },
+    {
+      "id": "DOC-303",
+      "name": "د. طارق حسام الديب",
+      "specialty": "أخصائي الصدر والحساسية",
+      "syndicate_id": "EG-MED-68215",
+      "doctor_otp": "661044",
+      "avatar": "assets/doc-3.jpg",
+      "governorate": "القاهرة",
+      "facility_type": "عيادة خاصة",
+      "facility_name": "عيادة الشفاء التخصصية",
+      "status": "معتمد",
+      "documents": {
+        "national_id": "29307150101894",
+        "graduation_cert": "طب عين شمس 2017",
+        "syndicate_card": "كارنيه #68215 ساري"
+      },
+      "name_en": "Dr. Tarek Hossam El-Deeb",
+      "specialty_en": "Pulmonology & Allergy Specialist",
+      "governorate_en": "Cairo",
+      "facility_en": "Al-Shifa Specialized Clinic"
+    }
+  ],
+  "issued_prescriptions": [
+    {
+      "rx_number": "RX-2026-901",
+      "date": "2026-11-18",
+      "patient_name": "أحمد محمود عبد الرحمن حسن",
+      "governorate": "دمياط",
+      "facility": "مستشفى دمياط العام",
+      "diagnosis": "I10 — ارتفاع ضغط الدم الأساسي",
+      "medications": "كونكور 5 مجم (قرص صباحاً)",
+      "sync_status": "مُرحّلة للمحفظة"
+    }
+  ],
+  "epidemiological_alerts": [
+    {
+      "icd10": "J11 — الإنفلونزا الموسمية",
+      "governorate": "القاهرة",
+      "cases_today": 142,
+      "trend": "مرتفع",
+      "alert_level": "تنبيه مبكر"
+    },
+    {
+      "icd10": "I10 — ارتفاع ضغط الدم الأساسي",
+      "governorate": "دمياط",
+      "cases_today": 58,
+      "trend": "مستقر",
+      "alert_level": "طبيعي"
+    },
+    {
+      "icd10": "E11 — السكري من النوع الثاني",
+      "governorate": "الدقهلية",
+      "cases_today": 84,
+      "trend": "مستقر",
+      "alert_level": "طبيعي"
+    }
+  ],
+  "facilities": [
+    {
+      "name": "مستشفى دمياط العام",
+      "type": "مستشفى حكومي",
+      "governorate": "دمياط",
+      "encryption": "E2EE / TLS 1.3",
+      "status": "متصل لحظياً"
+    },
+    {
+      "name": "مستشفى المنصورة الجامعي",
+      "type": "مستشفى حكومي",
+      "governorate": "الدقهلية",
+      "encryption": "E2EE / TLS 1.3",
+      "status": "متصل لحظياً"
+    },
+    {
+      "name": "معمل المختبر — فرع دمياط",
+      "type": "معمل تحاليل خاص",
+      "governorate": "دمياط",
+      "encryption": "E2EE / TLS 1.3",
+      "status": "متصل لحظياً"
+    }
+  ]
+}

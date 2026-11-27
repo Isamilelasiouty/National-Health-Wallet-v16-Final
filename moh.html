@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بانل الإدارة ووزارة الصحة (Admin Panel) — المحفظة الصحية القومية</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lateef:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="lateef-regular">
+
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-start">
+        <button class="menu-toggle-btn" onclick="toggleSideDrawer()" aria-label="فتح القائمة الجانبية">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="index.html" class="brand-logo"><img src="assets/logo.svg" alt="المحفظة الصحية القومية"></a>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-soft btn-sm" onclick="exportPatientsToExcelCsv()">تصدير المرضى (Excel)</button>
+        <button class="btn btn-soft btn-sm" onclick="exportDoctorsToExcelCsv()">تصدير الأطباء (Excel)</button>
+        <a href="index.html" class="btn btn-navy btn-sm">خروج</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="subnav-shell" class="subnav-shell">
+    <div class="subnav-bar-wrap">
+      <button class="subnav-arrow-btn" onclick="toggleSubNavCollapse()" aria-label="طي أو فتح الأقسام"><span>الأقسام</span><span id="subnav-arrow-icon">▴</span></button>
+      <nav id="portal-subnav" class="sub-navbar moh-theme">
+    <div class="subnav-inner">
+      <button class="tab-btn active" data-tab="tab-examinations">1. سجل المعاينات الحي (Dual-OTP)</button>
+      <button class="tab-btn" data-tab="tab-epi">2. الترصد الوبائي اللحظي</button>
+      <button class="tab-btn" data-tab="tab-verify-hub">3. اعتماد الأطباء وأكوادهم</button>
+      <button class="tab-btn" data-tab="tab-facilities">4. المنشآت والتدقيق الأمني</button>
+    </div>
+  </nav>
+    </div>
+  </div>
+
+  <div class="control-bar">
+    <div class="control-bar-inner">
+      <strong style="color:var(--navy-slate);">بانل الإدارة ووزارة الصحة — غرفة القيادة والحوكمة (Admin Panel)</strong>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <label for="moh-gov-filter" style="font-weight:700;font-size:0.9rem;color:var(--green-dark);">نطاق الرصد:</label>
+        <select id="moh-gov-filter" class="form-control"></select>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 1. سجل المعاينات الحي (يظهر أي دكتور دخل عاين أي مريض بـ Dual-OTP) -->
+    <section id="tab-examinations" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>سجل المعاينات الحي — توثيق دخول الأطباء لملفات المرضى</span>
+          <span class="badge badge-success"><span class="status-dot"></span>توثيق Dual-OTP مباشر</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>التاريخ والوقت</th><th>الطبيب (وكوده الثابت)</th><th>المريض (وكود الجلسة)</th><th>المحافظة والمنشأة</th><th>تفاصيل المعاينة</th></tr>
+            </thead>
+            <tbody id="admin-examinations-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. الترصد الوبائي اللحظي -->
+    <section id="tab-epi" class="tab-panel">
+      <div class="grid-3" style="margin-bottom:1.25rem;">
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي المحافظ الصحية النشطة</div>
+          <div id="kpi-wallets" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">الأطباء المعتمدون رقمياً</div>
+          <div id="kpi-doctors" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">الروشتات الإلكترونية الصادرة</div>
+          <div id="kpi-prescriptions" class="kpi-value">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>جدول الإنذار المبكر — رصد لحظي مجهول الهوية (ICD-10)</span>
+          <span class="badge">خصوصية كاملة للمرضى</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>التصنيف المرضي (ICD-10)</th><th>المحافظة</th><th>الحالات المرصودة</th><th>الاتجاه</th><th>مستوى الإنذار</th></tr>
+            </thead>
+            <tbody id="epi-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. مركز اعتماد الأطباء وأكواد OTP الثابتة -->
+    <section id="tab-verify-hub" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>إدارة واعتماد الأطباء وأكواد OTP الخاصة بهم</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>الطبيب والتخصص</th><th>كود الطبيب (OTP)</th><th>المحافظة والمنشأة</th><th>المستندات الإلزامية</th><th>الحالة</th><th>القرار</th></tr>
+            </thead>
+            <tbody id="moh-doctors-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. المنشآت والتدقيق الأمني -->
+    <section id="tab-facilities" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>متابعة الربط المشفر اللحظي للمنشآت الصحية</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>اسم المنشأة</th><th>النوع</th><th>المحافظة</th><th>بروتوكول التشفير</th><th>حالة الربط</th></tr>
+            </thead>
+            <tbody id="moh-facilities-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/drawer.js"></script>
+  <script src="js/moh.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" fill="none" role="img" aria-label="المحفظة الصحية القومية">
+  <!-- شعار المحفظة الصحية القومية: درع/محفظة طبية بسيطة بدرجات الأخضر الطبي الهادئ -->
+  <rect x="208" y="4" width="48" height="48" rx="12" fill="#E8F3EC" stroke="#C5DFCF" stroke-width="1.5"/>
+  <!-- شكل المحفظة/الدرع -->
+  <path d="M220 17C220 14.7909 221.791 13 224 13H240C242.209 13 244 14.7909 244 17V34C244 39.5 237.5 43.2 232 45C226.5 43.2 220 39.5 220 34V17Z" fill="#1B6B46"/>
+  <!-- خط طبي بسيط / علامة + هادئة داخل الدرع -->
+  <path d="M232 21V33M226 27H238" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- نقطة خضراء فاتحة للربط الرقمي -->
+  <circle cx="242" cy="15" r="3.5" fill="#43936B" stroke="#FFFFFF" stroke-width="1.5"/>
+  <!-- النص العربي والإنجليزي البسيط -->
+  <text x="196" y="27" text-anchor="end" font-family="Lateef, NotoSansArabicLocal, serif" font-size="16" font-weight="700" fill="#1B6B46">المحفظة الصحية القومية</text>
+  <text x="196" y="44" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="10.5" font-weight="600" fill="#527362" letter-spacing="0.4">NATIONAL HEALTH WALLET</text>
+</svg>

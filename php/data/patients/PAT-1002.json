@@ -1,0 +1,81 @@
+{
+  "id": "PAT-1002",
+  "full_name": "فاطمة السيد محمد علي",
+  "national_id": "26402191200882",
+  "phone": "01098765432",
+  "relation": "أم (مرافق عائلي)",
+  "blood_type": "A+",
+  "governorate": "دمياط",
+  "allergies": [
+    "الأسبرين"
+  ],
+  "chronic_diseases": [
+    "السكري من النوع الثاني",
+    "خشونة المفاصل"
+  ],
+  "otp": {
+    "code": "731645",
+    "expires_at": "2026-11-27 23:00",
+    "active": true
+  },
+  "alert_settings": {
+    "lead_minutes": 30,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+  },
+  "glucose_readings": [
+    {
+      "id": "GLU-201",
+      "datetime": "2026-11-27 09:00",
+      "value": 162,
+      "context": "بعد الأكل بساعتين",
+      "status": "طبيعي",
+      "sms_sent": false
+    }
+  ],
+  "medications": [
+    {
+      "id": "MED-3",
+      "name": "أنسولين لانتوس (Lantus Insulin)",
+      "dosage": "16 وحدة قبل النوم",
+      "time": "22:00",
+      "duration": "مستمر",
+      "source": "روشتة طبيب",
+      "taken_today": false
+    },
+    {
+      "id": "MED-4",
+      "name": "جلوكوفاج 1000 مجم (Glucophage)",
+      "dosage": "قرص بعد العشاء",
+      "time": "20:00",
+      "duration": "مستمر",
+      "source": "روشتة طبيب",
+      "taken_today": false
+    }
+  ],
+  "records": [
+    {
+      "id": "REC-201",
+      "date": "2026-11-12",
+      "type": "روشتة إلكترونية",
+      "title": "متابعة السكري وجرعة الأنسولين (ICD-10: E11)",
+      "governorate": "الدقهلية",
+      "facility": "مستشفى المنصورة الجامعي",
+      "doctor": "د. سارة عبد الله منصور",
+      "details": "أنسولين لانتوس 16 وحدة ليلاً + جلوكوفاج 1000 مجم بعد العشاء."
+    }
+  ],
+  "audit_logs": [
+    {
+      "datetime": "2026-11-12 13:10",
+      "doctor": "د. سارة عبد الله منصور",
+      "doctor_otp": "552910",
+      "governorate": "الدقهلية",
+      "facility": "مستشفى المنصورة الجامعي",
+      "auth_method": "Dual-OTP (طبيب + مريض)",
+      "action": "معاينة السجل وتجديد روشتة الأنسولين"
+    }
+  ]
+}

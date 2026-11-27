@@ -1,0 +1,91 @@
+{
+  "id": "PAT-1001",
+  "full_name": "أحمد محمود عبد الرحمن حسن",
+  "national_id": "29805141200451",
+  "phone": "01012345678",
+  "relation": "مريض مستقل",
+  "blood_type": "O+",
+  "governorate": "دمياط",
+  "allergies": [
+    "البنسلين",
+    "السلفا"
+  ],
+  "chronic_diseases": [
+    "ضغط الدم المرتفع"
+  ],
+  "otp": {
+    "code": "482910",
+    "expires_at": "2026-11-27 23:00",
+    "active": true
+  },
+  "alert_settings": {
+    "lead_minutes": 15,
+    "sms_whatsapp": true,
+    "notify_companion": true,
+    "upcoming_visit": true,
+    "file_access_alert": true
+  },
+  "glucose_readings": [
+    {
+      "id": "GLU-101",
+      "datetime": "2026-11-27 08:30",
+      "value": 108,
+      "context": "صائم",
+      "status": "طبيعي",
+      "sms_sent": false
+    }
+  ],
+  "medications": [
+    {
+      "id": "MED-1",
+      "name": "كونكور 5 مجم (Concor 5mg)",
+      "dosage": "قرص واحد صباحاً",
+      "time": "08:00",
+      "duration": "مستمر",
+      "source": "روشتة طبيب",
+      "taken_today": false
+    },
+    {
+      "id": "MED-2",
+      "name": "فيتامين د3 1000 وحدة",
+      "dosage": "كبسولة بعد الغداء",
+      "time": "14:00",
+      "duration": "30 يوماً",
+      "source": "إضافة شخصية",
+      "taken_today": true
+    }
+  ],
+  "records": [
+    {
+      "id": "REC-101",
+      "date": "2026-11-18",
+      "type": "روشتة إلكترونية",
+      "title": "متابعة ضغط الدم (ICD-10: I10)",
+      "governorate": "دمياط",
+      "facility": "مستشفى دمياط العام",
+      "doctor": "د. كريم سامي النجار",
+      "details": "كونكور 5 مجم — قرص يومياً صباحاً مع متابعة الضغط أسبوعياً."
+    },
+    {
+      "id": "REC-102",
+      "date": "2026-11-10",
+      "type": "تحاليل معملية",
+      "title": "صورة دم كاملة ووظائف كلى (CBC & Creatinine)",
+      "governorate": "دمياط",
+      "facility": "معمل المختبر — فرع دمياط",
+      "doctor": "د. سارة عبد الله منصور",
+      "details": "الهيموجلوبين 14.2 جم/ديسيلتر — وظائف الكلى ضمن المعدل الطبيعي."
+    }
+  ],
+  "audit_logs": [
+    {
+      "datetime": "2026-11-18 11:20",
+      "doctor": "د. كريم سامي النجار",
+      "doctor_otp": "884120",
+      "governorate": "دمياط",
+      "facility": "مستشفى دمياط العام",
+      "auth_method": "Dual-OTP (طبيب + مريض)",
+      "action": "فتح السجل ومعاينة المريض وإصدار روشتة"
+    }
+  ]
+}

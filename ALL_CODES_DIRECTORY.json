@@ -1,0 +1,46 @@
+{
+  "admin_panel_pin": "1234",
+  "patients": [
+    {
+      "id": "PAT-1001",
+      "name": "أحمد محمود عبد الرحمن حسن",
+      "national_id": "29805141200451",
+      "patient_otp": "482910",
+      "patient_file": "php/data/patients/PAT-1001.json"
+    },
+    {
+      "id": "PAT-1002",
+      "name": "فاطمة السيد محمد علي",
+      "national_id": "26402191200882",
+      "patient_otp": "731645",
+      "patient_file": "php/data/patients/PAT-1002.json"
+    }
+  ],
+  "doctors": [
+    {
+      "id": "DOC-301",
+      "name": "د. كريم سامي النجار",
+      "specialty": "استشاري الباطنة والقلب",
+      "syndicate_id": "EG-MED-45821",
+      "doctor_fixed_otp": "884120"
+    },
+    {
+      "id": "DOC-302",
+      "name": "د. سارة عبد الله منصور",
+      "specialty": "أخصائي الغدد الصماء والسكري",
+      "syndicate_id": "EG-MED-51904",
+      "doctor_fixed_otp": "552910"
+    },
+    {
+      "id": "DOC-303",
+      "name": "د. طارق حسام الديب",
+      "specialty": "أخصائي الصدر والحساسية",
+      "syndicate_id": "EG-MED-68215",
+      "doctor_fixed_otp": "661044"
+    }
+  ],
+  "excel_exports": {
+    "patients_excel": "php/data/exports/patients_excel.csv",
+    "doctors_excel": "php/data/exports/doctors_excel.csv"
+  }
+}
